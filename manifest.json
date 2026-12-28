@@ -1,0 +1,21 @@
+{
+  "name": "Receiver Panel",
+  "version": "2026.12.10",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "receiver-panel-2026.12.10.factory.bin",
+          "offset": 0
+        }
+      ],
+      "ota": {
+        "path": "receiver-panel-2026.12.10.ota.bin",
+        "md5": "67f1fa46f359c796269182afde71adbb"
+      }
+    }
+  ]
+}

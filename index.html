@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do Receiver</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#000;color:#eceff1;font:17px/1.5 system-ui,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 8px}
+p,li{color:#b0bec5}a{color:#4dd0e1}
+button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid #00acc1;background:#00acc1;color:#000;font:inherit;cursor:pointer}
+nav{display:flex;justify-content:flex-end;gap:8px}
+nav button{background:none;color:#eceff1;border-color:#455a64}
+nav [aria-pressed=true]{border-color:#00acc1;color:#4dd0e1}
+:focus-visible{outline:2px solid #b2ebf2;outline-offset:2px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<button type="button" data-l="pt" lang="pt">Português</button>
+<button type="button" data-l="en" lang="en">English</button>
+</nav>
+
+<section data-s="pt" lang="pt-BR">
+<h1>Painel do Receiver</h1>
+<p>Painel de 3,5" (Guition JC3248W535C) que mostra volume, formato de áudio e caixas em uso de um receiver Onkyo, Integra ou Pioneer com eISCP. Testado no Onkyo TX-NR6100.</p>
+<ol>
+<li>Ligue o painel ao computador com um cabo USB de dados.</li>
+<li>Clique em instalar e escolha a porta do painel. Isso apaga o que estiver gravado nele.</li>
+<li>Quando a tela mostrar um QR code, aponte a câmera do celular e escolha a sua rede Wi-Fi. Se a página não abrir sozinha, leia o segundo código que aparece.</li>
+</ol>
+</section>
+
+<section data-s="en" lang="en" hidden>
+<h1>Receiver Panel</h1>
+<p>A 3.5" panel (Guition JC3248W535C) that shows the volume, audio format and active speakers of an Onkyo, Integra or Pioneer receiver with eISCP. Tested on the Onkyo TX-NR6100.</p>
+<ol>
+<li>Connect the panel to your computer with a USB data cable.</li>
+<li>Click install and pick the panel's port. This erases whatever is on it.</li>
+<li>When the screen shows a QR code, scan it with your phone and pick your Wi-Fi network. If the page does not open by itself, scan the second code that appears.</li>
+</ol>
+</section>
+
+<esp-web-install-button manifest="manifest.json">
+<button slot="activate" data-pt="Instalar" data-en="Install">Instalar</button>
+<p slot="unsupported" data-pt="Este navegador não grava por USB. Abra esta página no Chrome ou no Edge, no computador." data-en="This browser cannot install over USB. Open this page in Chrome or Edge on a computer.">Este navegador não grava por USB. Abra esta página no Chrome ou no Edge, no computador.</p>
+</esp-web-install-button>
+
+<p><a href="receiver-panel.ota.bin" data-pt="Baixar a última versão para atualizar pela página do painel (.ota.bin)" data-en="Download the latest version to update from the panel's page (.ota.bin)">Baixar a última versão para atualizar pela página do painel (.ota.bin)</a></p>
+</main>
+<script>
+function idioma(l){
+  document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+  document.title = l === "pt" ? "Painel do Receiver" : "Receiver Panel";
+  document.querySelectorAll("[data-s]").forEach(function(e){ e.hidden = e.dataset.s !== l; });
+  document.querySelectorAll("[data-pt]").forEach(function(e){ e.textContent = e.dataset[l]; });
+  document.querySelectorAll("[data-l]").forEach(function(e){ e.setAttribute("aria-pressed", String(e.dataset.l === l)); });
+}
+document.querySelectorAll("[data-l]").forEach(function(e){ e.onclick = function(){ idioma(e.dataset.l); }; });
+idioma(/^pt/i.test(navigator.language) ? "pt" : "en");
+</script>
+</body>
+</html>
